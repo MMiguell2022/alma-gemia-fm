@@ -135,9 +135,9 @@
       z-index: 10;
       width: 1303px;
       height: 608px;
-      top: 14px;
+      top: 0px;
       left: 60%;
-      transform: translateX(-50%);
+      transform: translateX(calc(-50% + 40px));
       display: grid;
       grid-template-rows: 54px 1fr 22px;
       pointer-events: none;
@@ -638,11 +638,13 @@
 
     /* ===================== RESPONSIVO (escala) ===================== */
     @media (max-width: 1320px) {
-      .master-frame {
-        transform: translateX(-50%) scale(calc(100vw / 1320));
-        transform-origin: top center;
-      }
-    }
+  .master-frame {
+    left: 50%;                                          /* ← 50% (centro) */
+    transform: translateX(calc(-50% + 40px))            /* ← mesmo offset */
+               scale(calc(100vw / 1320));
+    transform-origin: top center;
+  }
+}
   </style>
 </head>
 <body>
