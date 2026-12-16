@@ -137,7 +137,7 @@
       height: 608px;
       top: 30px;
       left: 50%;
-      transform: translateX(calc(-50% + 40px));
+      transform: translateX(-50%);
       display: grid;
       grid-template-rows: 54px 1fr 22px;
       pointer-events: none;
@@ -637,11 +637,9 @@
     body.ui-hidden .chat-placeholder { opacity: 0; }
 
     /* ===================== RESPONSIVO (escala) ===================== */
-    @media (max-width: 1320px) {
+   @media (max-width: 1320px) {
   .master-frame {
-    left: 50%;                                          /* ← 50% (centro) */
-    transform: translateX(calc(-50% + 40px))            /* ← mesmo offset */
-               scale(calc(100vw / 1320));
+    transform: translateX(-50%) scale(calc(100vw / 1320));
     transform-origin: top center;
   }
 }
