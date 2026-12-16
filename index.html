@@ -45,7 +45,7 @@
                       0 0 0 1px rgba(255,255,255,.04) inset;
 
       /* ⚙️ POSIÇÃO DO FRAME */
-      --frame-top: 60px;
+      --frame-top: 50px;
       --frame-left: 50%;
       --frame-offset-x: 20px;
     }
@@ -145,8 +145,7 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 16px;
+      justify-content: space-between;   /* ← BRAND à esquerda, CONTROLOS à direita */
       padding: 0 22px;
       background: var(--bg-panel);
       backdrop-filter: blur(var(--glass-blur));
@@ -207,7 +206,11 @@
     }
     @keyframes live { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; margin-left: 0; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     /* ===================== BOTÕES ===================== */
     .btn {
@@ -762,7 +765,7 @@
       { start: "21:00", end: "00:00", name: "Noite Gemida",        dj: "DJ Sofia" }
     ];
 
-    const RADIO_STREAM = "https://house.stream.laut.fm/house";
+    const RADIO_STREAM = "https://s1.inovacast.top:7016/stream"; // ⚠️ substitui pelo teu URL real
 
     /* ============================================================
        RELÓGIO (hora de Portugal)
@@ -806,8 +809,6 @@
           <div class="show-dj">${show.dj}</div>
         `;
         list.appendChild(card);
-        // ❌ As linhas que escreviam no track-title/track-artist foram REMOVIDAS
-        // (agora é a música atual do laut.fm que controla esse painel)
       });
     }
 
@@ -993,7 +994,7 @@
     });
 
     /* ============================================================
-       OUVINTES (placeholder — podes ligar a uma API real)
+       OUVINTES (placeholder)
        ============================================================ */
     async function loadListeners() {
       try {
@@ -1006,26 +1007,29 @@
     setInterval(loadListeners, 30000);
 
     /* ============================================================
-       MÚSICA ATUAL (API do laut.fm)
+       MÚSICA ATUAL (JSONP do Inovacast)
        ============================================================ */
-    async function loadNowPlaying() {
-      try {
-        const res = await fetch('https://api.laut.fm/station/house/current_song');
-        if (!res.ok) throw new Error('API error');
-        const data = await res.json();
+    function loadNowPlaying() {
+      const oldScript = document.getElementById('nowplaying-script');
+      if (oldScript) oldScript.remove();
 
-        const title = data.title || 'Alma Gemia FM';
-        const artist = data.artist?.name || 'Rádio ao vivo 24/7';
+      window.radioTitleCallback = function(data) {
+        try {
+          const title = data.songtitle || 'Alma Gemia FM';
+          document.getElementById('track-title').textContent = title;
+          document.getElementById('track-artist').textContent = 'Alma Gemia FM';
+        } catch (e) {
+          console.warn('Erro ao processar dados:', e);
+        }
+      };
 
-        document.getElementById('track-title').textContent = title;
-        document.getElementById('track-artist').textContent = artist;
-      } catch (e) {
-        console.warn('Não foi possível obter a música atual:', e);
-        // Mantém o texto padrão
-      }
+      const script = document.createElement('script');
+      script.id = 'nowplaying-script';
+      script.src = 'https://s1.inovacast.top:7016/stats?sid=1&json=1&callback=radioTitleCallback';
+      document.body.appendChild(script);
     }
     loadNowPlaying();
-    setInterval(loadNowPlaying, 30000);
+    setInterval(loadNowPlaying, 15000);
 
     /* ============================================================
        INICIALIZAÇÃO
