@@ -135,33 +135,34 @@
 
     /* ===================== CONTAINER MESTRE ===================== */
     .master-frame {
-      position: absolute;
-      z-index: 10;
-      width: 1303px;
-      height: 608px;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      display: grid;
-      grid-template-rows: 62px 1fr 22px;
-      pointer-events: none;
-    }
+  position: absolute;
+  z-index: 10;
+  width: 1303px;
+  height: 608px;
+  top: 14px;                    /* ← era top: 50% */
+  left: 50%;
+  transform: translateX(-50%);  /* ← era translate(-50%, -50%) */
+  display: grid;
+  grid-template-rows: 62px 1fr 22px;
+  pointer-events: none;
+}
 
     /* ===================== HEADER ===================== */
     .radio-header {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 22px;
-      background: var(--bg-panel);
-      backdrop-filter: blur(var(--glass-blur));
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-panel);
-      margin-top: 10px;
-      height: 56px;
-      align-self: start;
-    }
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  background: var(--bg-panel);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-panel);
+  margin-top: 0;                /* ← era 10px */
+  height: 56px;
+  align-self: start;
+}
 
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
@@ -318,14 +319,13 @@
     }
 
     /* ===================== MAIN AREA ===================== */
-    .main-area {
-      display: grid;
-      grid-template-columns: 240px 1fr 280px;
-      gap: 0;
-      padding: 12px 0;
-      pointer-events: none;
-      height: 100%;
-    }
+     display: grid;
+  grid-template-columns: 240px 1fr 280px;
+  gap: 0;
+  padding: 8px 0;               /* ← era 12px */
+  pointer-events: none;
+  height: 100%;
+}
 
     /* ===================== PAINÉIS LATERAIS ===================== */
     .side-panel {
@@ -639,8 +639,9 @@
     /* ===================== RESPONSIVO (escala) ===================== */
     @media (max-width: 1320px) {
       .master-frame {
-        transform: translate(-50%, -50%) scale(calc(100vw / 1320));
-      }
+    transform: translateX(-50%) scale(calc(100vw / 1320)); /* ← corrigido */
+    transform-origin: top center;                            /* ← novo */
+  }
     }
   </style>
 </head>
