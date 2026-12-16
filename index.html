@@ -766,12 +766,15 @@
     const RADIO_STREAM = "https://ice1.somafm.com/groovesalad-128-mp3";
 
     function updateClock() {
-      const d = new Date();
-      document.getElementById('clock').textContent =
-        d.toLocaleTimeString('pt-BR', { hour12: false });
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+  const d = new Date();
+  document.getElementById('clock').textContent =
+    d.toLocaleTimeString('pt-PT', {
+      hour12: false,
+      timeZone: 'Europe/Lisbon'
+    });
+}
+setInterval(updateClock, 1000);
+updateClock();
 
     function toMinutes(hhmm) {
       const [h, m] = hhmm.split(':').map(Number);
