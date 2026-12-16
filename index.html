@@ -145,7 +145,8 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 16px;
       padding: 0 22px;
       background: var(--bg-panel);
       backdrop-filter: blur(var(--glass-blur));
@@ -206,7 +207,7 @@
     }
     @keyframes live { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; margin-left: 0; }
 
     /* ===================== BOTÕES ===================== */
     .btn {
@@ -433,17 +434,15 @@
       display: grid;
       place-items: center;
       padding: 0 8px;
-      /* Ocupa o espaço central — invisível, mas bloqueia cliques */
     }
 
     .chat-placeholder {
       width: 100%;
       height: 100%;
-      background: transparent;   /* sem fundo */
-      border: none;              /* sem moldura */
+      background: transparent;
+      border: none;
     }
 
-    /* Esconde totalmente o conteúdo decorativo */
     .chat-placeholder-inner,
     .chat-icon,
     .chat-title,
@@ -765,17 +764,23 @@
 
     const RADIO_STREAM = "https://house.stream.laut.fm/house";
 
+    /* ============================================================
+       RELÓGIO (hora de Portugal)
+       ============================================================ */
     function updateClock() {
-  const d = new Date();
-  document.getElementById('clock').textContent =
-    d.toLocaleTimeString('pt-PT', {
-      hour12: false,
-      timeZone: 'Europe/Lisbon'
-    });
-}
-setInterval(updateClock, 1000);
-updateClock();
+      const d = new Date();
+      document.getElementById('clock').textContent =
+        d.toLocaleTimeString('pt-PT', {
+          hour12: false,
+          timeZone: 'Europe/Lisbon'
+        });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
 
+    /* ============================================================
+       PROGRAMAÇÃO
+       ============================================================ */
     function toMinutes(hhmm) {
       const [h, m] = hhmm.split(':').map(Number);
       return h * 60 + m;
@@ -801,14 +806,14 @@ updateClock();
           <div class="show-dj">${show.dj}</div>
         `;
         list.appendChild(card);
-
-        if (isLive) {
-          document.getElementById('track-title').textContent = show.name;
-          document.getElementById('track-artist').textContent = show.dj;
-        }
+        // ❌ As linhas que escreviam no track-title/track-artist foram REMOVIDAS
+        // (agora é a música atual do laut.fm que controla esse painel)
       });
     }
 
+    /* ============================================================
+       PLAYER DE ÁUDIO
+       ============================================================ */
     const audio = document.getElementById('radio-audio');
     const btnPlay = document.getElementById('btn-play');
     const iconPlay = document.getElementById('icon-play');
@@ -860,6 +865,9 @@ updateClock();
       setPlaying(false);
     });
 
+    /* ============================================================
+       VISUALIZADOR DE ONDAS
+       ============================================================ */
     const waveCanvas = document.getElementById('wave-canvas');
     const waveCtx = waveCanvas.getContext('2d');
     const miniCanvas = document.getElementById('mini-wave');
@@ -933,6 +941,9 @@ updateClock();
     }
     drawWave();
 
+    /* ============================================================
+       SISTEMA DE APARÊNCIA (tema + fundo)
+       ============================================================ */
     const APPEARANCE_KEY = 'alma-gemia-appearance';
     const html = document.documentElement;
 
@@ -981,6 +992,9 @@ updateClock();
       document.body.classList.toggle('ui-hidden');
     });
 
+    /* ============================================================
+       OUVINTES (placeholder — podes ligar a uma API real)
+       ============================================================ */
     async function loadListeners() {
       try {
         document.getElementById('stat-listeners').textContent = '—';
@@ -991,6 +1005,31 @@ updateClock();
     loadListeners();
     setInterval(loadListeners, 30000);
 
+    /* ============================================================
+       MÚSICA ATUAL (API do laut.fm)
+       ============================================================ */
+    async function loadNowPlaying() {
+      try {
+        const res = await fetch('https://api.laut.fm/station/house/current_song');
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+
+        const title = data.title || 'Alma Gemia FM';
+        const artist = data.artist?.name || 'Rádio ao vivo 24/7';
+
+        document.getElementById('track-title').textContent = title;
+        document.getElementById('track-artist').textContent = artist;
+      } catch (e) {
+        console.warn('Não foi possível obter a música atual:', e);
+        // Mantém o texto padrão
+      }
+    }
+    loadNowPlaying();
+    setInterval(loadNowPlaying, 30000);
+
+    /* ============================================================
+       INICIALIZAÇÃO
+       ============================================================ */
     renderSchedule();
     setInterval(renderSchedule, 60000);
   </script>
