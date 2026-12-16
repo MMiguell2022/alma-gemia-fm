@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-  <!-- Aplicar tema/fundo guardados ANTES do primeiro render (evita flash) -->
   <script>
     try {
       var _a = JSON.parse(localStorage.getItem('alma-gemia-appearance') || 'null');
@@ -23,9 +22,6 @@
   </script>
 
   <style>
-    /* ============================================================
-       ALMA GEMIA FM — TEMA RÁDIO + SISTEMA DE FUNDO (igual XatFrame)
-       ============================================================ */
     :root {
       --bg-deep: #0a0612;
       --bg-panel: rgba(22, 14, 38, 0.72);
@@ -48,16 +44,10 @@
       --shadow-panel: 0 20px 40px -20px rgba(0,0,0,.7),
                       0 0 0 1px rgba(255,255,255,.04) inset;
 
-      /* ============================================================
-         ⚙️ POSIÇÃO DO FRAME — AJUSTA SÓ AQUI
-         ------------------------------------------------------------
-         --frame-top      → distância do topo da janela
-         --frame-left     → posição horizontal (50% = centro)
-         --frame-offset-x → deslocamento fino (+direita / -esquerda)
-         ============================================================ */
-      --frame-top: 20px;
+      /* ⚙️ POSIÇÃO DO FRAME */
+      --frame-top: 30px;
       --frame-left: 50%;
-      --frame-offset-x: 10px;
+      --frame-offset-x: 20px;
     }
 
     html[data-theme="light"] {
@@ -73,9 +63,6 @@
                       0 0 0 1px rgba(255,255,255,.6) inset;
     }
 
-    /* ============================================================
-       SISTEMA DE FUNDO — IGUAL AO XATFRAME ORIGINAL
-       ============================================================ */
     :root, html, body {
       color-scheme: normal !important;
       background: var(--bg-deep) !important;
@@ -145,7 +132,6 @@
       z-index: 10;
       width: 1303px;
       height: 608px;
-      /* ⚙️ USA AS VARIÁVEIS DE POSIÇÃO */
       top: var(--frame-top);
       left: var(--frame-left);
       transform: translateX(calc(-50% + var(--frame-offset-x)));
@@ -440,44 +426,29 @@
       margin-top: 2px;
     }
 
-    /* ===================== CHAT SLOT (RESERVADO) ===================== */
+    /* ===================== CHAT SLOT (RESERVADO, SEM MOLDURA) ===================== */
     .chat-slot {
       position: relative;
       pointer-events: none;
       display: grid;
       place-items: center;
       padding: 0 8px;
+      /* Ocupa o espaço central — invisível, mas bloqueia cliques */
     }
+
     .chat-placeholder {
       width: 100%;
       height: 100%;
-      border-radius: var(--radius);
-      border: 2px dashed rgba(168, 132, 255, .25);
-      display: grid;
-      place-items: center;
-      background: rgba(20, 12, 40, .25);
-      backdrop-filter: blur(2px);
+      background: transparent;   /* sem fundo */
+      border: none;              /* sem moldura */
     }
-    html[data-theme="light"] .chat-placeholder { background: rgba(255,255,255,.4); }
-    .chat-placeholder-inner { text-align: center; opacity: .8; }
-    .chat-icon {
-      width: 56px; height: 56px;
-      margin: 0 auto 12px;
-      color: var(--txt-muted);
-      opacity: .7;
-    }
-    .chat-icon svg { width: 100%; height: 100%; }
-    .chat-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--txt-soft);
-      margin: 0 0 6px;
-    }
+
+    /* Esconde totalmente o conteúdo decorativo */
+    .chat-placeholder-inner,
+    .chat-icon,
+    .chat-title,
     .chat-sub {
-      font-size: 12px;
-      color: var(--txt-muted);
-      margin: 0;
-      line-height: 1.6;
+      display: none;
     }
 
     /* ===================== PLAYER CARD ===================== */
@@ -641,7 +612,6 @@
       pointer-events: none;
       transform: scale(.96);
     }
-    body.ui-hidden .chat-placeholder { opacity: 0; }
 
     /* ===================== RESPONSIVO (escala) ===================== */
     @media (max-width: 1320px) {
@@ -655,7 +625,6 @@
 </head>
 <body>
 
-  <!-- Fundo animado -->
   <div class="bg-orbs" aria-hidden="true">
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
@@ -663,13 +632,10 @@
     <span class="orb orb-4"></span>
   </div>
 
-  <!-- Canvas de ondas -->
   <canvas id="wave-canvas" aria-hidden="true"></canvas>
 
-  <!-- Container mestre -->
   <div class="master-frame">
 
-    <!-- ============ HEADER ============ -->
     <header class="radio-header">
       <div class="brand">
         <div class="brand-logo">
@@ -710,10 +676,9 @@
       </nav>
     </header>
 
-    <!-- ============ ÁREA PRINCIPAL ============ -->
     <main class="main-area">
 
-      <!-- PAINEL ESQUERDO: Programação -->
+      <!-- PAINEL ESQUERDO -->
       <aside id="left-panel" class="side-panel left-panel">
         <div class="panel-header">
           <h2>
@@ -727,22 +692,12 @@
         </div>
       </aside>
 
-      <!-- CENTRO: CHAT XAT RESERVADO -->
+      <!-- CENTRO: ESPAÇO RESERVADO PARA O XAT (INVISÍVEL, SEM MOLDURA) -->
       <section class="chat-slot" aria-label="Chat Xat reservado">
-        <div class="chat-placeholder">
-          <div class="chat-placeholder-inner">
-            <div class="chat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-            </div>
-            <p class="chat-title">Chat do Xat</p>
-            <p class="chat-sub">Este espaço é reservado para o chat.<br>Entre no canal para interagir.</p>
-          </div>
-        </div>
+        <div class="chat-placeholder"></div>
       </section>
 
-      <!-- PAINEL DIREITO: Player + Info -->
+      <!-- PAINEL DIREITO -->
       <aside id="right-panel" class="side-panel right-panel">
         <div class="player-card">
           <div class="player-cover">
@@ -798,9 +753,6 @@
   <audio id="radio-audio" preload="none" crossorigin="anonymous"></audio>
 
   <script>
-    /* ============================================================
-       1. PROGRAMAÇÃO
-       ============================================================ */
     const SCHEDULE = [
       { start: "00:00", end: "06:00", name: "Madrugada Alma",     dj: "AutoDJ" },
       { start: "06:00", end: "09:00", name: "Bom Dia, Alma!",      dj: "DJ Lucas" },
@@ -811,12 +763,8 @@
       { start: "21:00", end: "00:00", name: "Noite Gemida",        dj: "DJ Sofia" }
     ];
 
-    const RADIO_STREAM = "https://ice1.somafm.com/groovesalad-128-mp3"; // ⚠️ Troque pela URL real
-    const RADIO_NAME   = "Alma Gemia FM";
+    const RADIO_STREAM = "https://ice1.somafm.com/groovesalad-128-mp3";
 
-    /* ============================================================
-       2. RELÓGIO
-       ============================================================ */
     function updateClock() {
       const d = new Date();
       document.getElementById('clock').textContent =
@@ -825,9 +773,6 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    /* ============================================================
-       3. PROGRAMAÇÃO: RENDER + DESTAQUE AO VIVO
-       ============================================================ */
     function toMinutes(hhmm) {
       const [h, m] = hhmm.split(':').map(Number);
       return h * 60 + m;
@@ -861,9 +806,6 @@
       });
     }
 
-    /* ============================================================
-       4. PLAYER DE ÁUDIO
-       ============================================================ */
     const audio = document.getElementById('radio-audio');
     const btnPlay = document.getElementById('btn-play');
     const iconPlay = document.getElementById('icon-play');
@@ -915,9 +857,6 @@
       setPlaying(false);
     });
 
-    /* ============================================================
-       5. VISUALIZADOR DE ONDAS
-       ============================================================ */
     const waveCanvas = document.getElementById('wave-canvas');
     const waveCtx = waveCanvas.getContext('2d');
     const miniCanvas = document.getElementById('mini-wave');
@@ -991,9 +930,6 @@
     }
     drawWave();
 
-    /* ============================================================
-       6. SISTEMA DE APARÊNCIA (tema + fundo)
-       ============================================================ */
     const APPEARANCE_KEY = 'alma-gemia-appearance';
     const html = document.documentElement;
 
@@ -1038,16 +974,10 @@
       saveAppearance();
     });
 
-    /* ============================================================
-       7. OCULTAR UI
-       ============================================================ */
     document.getElementById('btn-toggle-ui').addEventListener('click', () => {
       document.body.classList.toggle('ui-hidden');
     });
 
-    /* ============================================================
-       8. LISTENERS
-       ============================================================ */
     async function loadListeners() {
       try {
         document.getElementById('stat-listeners').textContent = '—';
@@ -1058,9 +988,6 @@
     loadListeners();
     setInterval(loadListeners, 30000);
 
-    /* ============================================================
-       9. INICIALIZAÇÃO
-       ============================================================ */
     renderSchedule();
     setInterval(renderSchedule, 60000);
   </script>
