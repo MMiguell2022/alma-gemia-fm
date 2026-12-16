@@ -44,8 +44,8 @@
       --shadow-panel: 0 20px 40px -20px rgba(0,0,0,.7),
                       0 0 0 1px rgba(255,255,255,.04) inset;
 
-      /* ⚙️ POSIÇÃO DO FRAME */
-      --frame-top: 55px;
+      /* ⚙️ POSIÇÃO DO FRAME — top 0 porque a barra do xat.com desaparece */
+      --frame-top: 0px;
       --frame-left: 50%;
       --frame-offset-x: 20px;
     }
@@ -371,63 +371,113 @@
       letter-spacing: .5px;
     }
 
-    /* ===================== PROGRAMAÇÃO ===================== */
+    /* ===================== PROGRAMAÇÃO (GRELHA SEMANAL) ===================== */
     .schedule-list {
       flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      overflow: auto;
+      padding: 8px;
+      min-height: 0;
     }
-    .schedule-list::-webkit-scrollbar { width: 5px; }
+    .schedule-list::-webkit-scrollbar { width: 5px; height: 5px; }
     .schedule-list::-webkit-scrollbar-track { background: transparent; }
     .schedule-list::-webkit-scrollbar-thumb {
       background: rgba(168, 132, 255, .35);
       border-radius: 999px;
     }
 
-    .show-card {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-panel-2);
-      border: 1px solid var(--border-soft);
-      transition: all .2s ease;
-      cursor: default;
-    }
-    .show-card:hover {
-      border-color: var(--border-strong);
-      transform: translateX(2px);
-    }
-    .show-card.is-live {
-      background: linear-gradient(135deg, rgba(255,182,72,.15), rgba(255,107,157,.1));
-      border-color: rgba(255, 182, 72, .5);
-      box-shadow: 0 0 18px -6px rgba(255, 182, 72, .5);
-    }
-    .show-card.is-live::before {
-      content: '●';
-      color: #ff6b9d;
-      margin-right: 6px;
-      animation: live 1.2s ease-in-out infinite;
-    }
-    .show-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
+    /* Título da rádio */
+    .schedule-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       color: var(--accent);
-      letter-spacing: .5px;
+      text-align: center;
+      margin-bottom: 4px;
+      line-height: 1.3;
     }
-    .show-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--txt-main);
-      margin-top: 3px;
-      line-height: 1.2;
-    }
-    .show-dj {
-      font-size: 11px;
+    .schedule-subtitle {
+      font-size: 8px;
+      font-weight: 600;
       color: var(--txt-muted);
-      margin-top: 2px;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: .3px;
+    }
+
+    /* Tabela da grelha */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8px;
+      table-layout: fixed;
+    }
+    .schedule-table th,
+    .schedule-table td {
+      border: 1px solid var(--border-soft);
+      padding: 3px 2px;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+    .schedule-table thead th {
+      background: rgba(var(--strip, 40, 40, 140), 0.4);
+      color: var(--txt-muted);
+      font-weight: 700;
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .schedule-table tbody th {
+      background: rgba(var(--strip, 40, 40, 140), 0.3);
+      color: var(--accent);
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+      white-space: nowrap;
+    }
+    .schedule-table tbody td {
+      color: var(--txt-soft);
+      font-weight: 600;
+      font-size: 7px;
+    }
+
+    /* Célula "LIVRE" (mais apagada) */
+    .schedule-table td.livre {
+      color: var(--txt-muted);
+      font-weight: 500;
+      opacity: .7;
+    }
+
+    /* Célula atual (destacada) */
+    .schedule-table td.is-live {
+      background: linear-gradient(135deg, rgba(255,182,72,.25), rgba(255,107,157,.15));
+      color: var(--txt-main);
+      border-color: rgba(255, 182, 72, .7);
+      box-shadow: 0 0 8px -2px rgba(255, 182, 72, .6);
+      font-weight: 800;
+      animation: live 1.4s ease-in-out infinite;
+    }
+
+    /* Locutores sem horário */
+    .schedule-locutores {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 8px;
+      color: var(--txt-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .schedule-locutores strong {
+      color: var(--accent);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 7px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
     }
 
     /* ===================== CHAT SLOT (RESERVADO, SEM MOLDURA) ===================== */
@@ -539,85 +589,83 @@
     }
 
     /* ===================== STATS ===================== */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  flex-shrink: 0;
-}
-.stat-card {
-  padding: 10px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-panel-2);
-  border: 1px solid var(--border-soft);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 56px;   /* ← garante altura igual para os 3 */
-}
-.stat-value {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--accent);
-  font-family: 'JetBrains Mono', monospace;
-  line-height: 1;
-}
-.stat-label {
-  display: block;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--txt-muted);
-  margin-top: 0;
-  line-height: 1;
-}
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .stat-card {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .stat-value {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+    }
+    .stat-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--txt-muted);
+      margin-top: 0;
+    }
 
-/* ===================== CONTADOR DE OUVINTES ===================== */
-.listener-count {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;               /* ← 0 (o .stat-card já tem gap: 4px) */
-  font-family: 'JetBrains Mono', monospace;
-  line-height: 1;
-  text-align: center;
-}
-.listener-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  line-height: 1;
-}
-.listener-top svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-  opacity: .8;
-  color: var(--accent);
-  display: block;       /* ← evita altura extra */
-}
-.listener-top b {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--accent);
-  line-height: 1;
-}
-.listener-count span {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--txt-muted);
-  line-height: 1;
-  margin-top: 4px;      /* ← espaço entre o topo e o label */
-}
+    /* ===================== CONTADOR DE OUVINTES ===================== */
+    .listener-count {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+      text-align: center;
+    }
+    .listener-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      line-height: 1;
+    }
+    .listener-top svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      opacity: .8;
+      color: var(--accent);
+      display: block;
+    }
+    .listener-top b {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .listener-count span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--txt-muted);
+      line-height: 1;
+      margin-top: 4px;
+    }
 
     /* ===================== SOCIAIS ===================== */
     .socials {
@@ -678,9 +726,27 @@
         transform-origin: top center;
       }
     }
+
+    /* ===================== ESCONDER A BARRA DO XAT.COM ===================== */
+    #navbarNavDropdown,
+    .navbar-collapse,
+    .navbar.navbar-expand-lg,
+    nav.navbar {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
+
+  <!-- OVERLAY PARA COBRIR A BARRA DO XAT.COM -->
+  <div id="xat-bar-cover" style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 64px;
+    background: var(--bg-deep);
+    z-index: 99999;
+    pointer-events: auto;
+  "></div>
 
   <div class="bg-orbs" aria-hidden="true">
     <span class="orb orb-1"></span>
@@ -735,7 +801,7 @@
 
     <main class="main-area">
 
-      <!-- PAINEL ESQUERDO -->
+      <!-- PAINEL ESQUERDO: PROGRAMAÇÃO -->
       <aside id="left-panel" class="side-panel left-panel">
         <div class="panel-header">
           <h2>
@@ -772,17 +838,17 @@
         </div>
 
         <div class="stats-grid">
-         <div class="stat-card">
-  <div class="listener-count" title="Ouvintes ligados">
-    <div class="listener-top">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0v1H5v-1Zm15-8a3 3 0 1 0-2.2-5 5.7 5.7 0 0 1 .1 6.4c.6.1 1.3.3 1.9.6A4.4 4.4 0 0 1 22 18v1h-2v-1c0-1.5-.8-2.9-2-3.7a5.5 5.5 0 0 1 2-2.3Z"></path>
-      </svg>
-      <b id="listenerCount">—</b>
-    </div>
-    <span>ouvintes</span>
-  </div>
-</div>
+          <div class="stat-card">
+            <div class="listener-count" title="Ouvintes ligados">
+              <div class="listener-top">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0v1H5v-1Zm15-8a3 3 0 1 0-2.2-5 5.7 5.7 0 0 1 .1 6.4c.6.1 1.3.3 1.9.6A4.4 4.4 0 0 1 22 18v1h-2v-1c0-1.5-.8-2.9-2-3.7a5.5 5.5 0 0 1 2-2.3Z"></path>
+                </svg>
+                <b id="listenerCount">—</b>
+              </div>
+              <span>ouvintes</span>
+            </div>
+          </div>
           <div class="stat-card">
             <span class="stat-value" id="stat-uptime">24/7</span>
             <span class="stat-label">No ar</span>
@@ -817,17 +883,43 @@
   <audio id="radio-audio" preload="none" crossorigin="anonymous"></audio>
 
   <script>
-    const SCHEDULE = [
-      { start: "00:00", end: "06:00", name: "Madrugada Alma",     dj: "AutoDJ" },
-      { start: "06:00", end: "09:00", name: "Bom Dia, Alma!",      dj: "DJ Lucas" },
-      { start: "09:00", end: "12:00", name: "Manhã Gemida",        dj: "DJ Marina" },
-      { start: "12:00", end: "15:00", name: "Almoço Musical",      dj: "DJ Rafael" },
-      { start: "15:00", end: "18:00", name: "Tarde Vibrante",      dj: "DJ Bia" },
-      { start: "18:00", end: "21:00", name: "Alma na Estrada",     dj: "DJ Caio" },
-      { start: "21:00", end: "00:00", name: "Noite Gemida",        dj: "DJ Sofia" }
+    /* ============================================================
+       PROGRAMAÇÃO — GRELHA SEMANAL DA ALMA GEMIA FM
+       ============================================================ */
+    const RADIO_TITLE = "RÁDIO ALMA GEMIA FM";
+    const RADIO_SUBTITLE = "♥️ SEMPRE E SÓ GRANDES MÚSICAS ♥️";
+
+    // Dias da semana (índice 0 = Segunda, 6 = Domingo)
+    const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "SAB", "Dom"];
+
+    // Horários (cada linha = [início, fim, label])
+    const HORARIOS = [
+      ["08:00", "10:00", "08-10h"],
+      ["10:00", "12:00", "10-12h"],
+      ["12:00", "14:00", "12-14h"],
+      ["14:00", "16:00", "14-16h"],
+      ["16:00", "18:00", "16-18h"],
+      ["18:00", "20:00", "18-20h"],
+      ["20:00", "22:00", "20-22h"],
+      ["22:00", "00:00", "22-00h"]
     ];
 
-    const RADIO_STREAM = "https://s1.inovacast.top:7016/stream"; // ⚠️ substitui pelo teu URL real
+    // Grelha: grid[horário][dia] = nome do locutor
+    const GRELHA = {
+      "08-10h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "10-12h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "12-14h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE"],
+      "14-16h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "FATY",  "FATY"],
+      "16-18h": ["GOMES", "JOIA",  "GOMES", "JOIA",  "GOMES", "ROMÂNTICO", "PANTERA"],
+      "18-20h": ["BIA",   "BIA",   "PANTERA", "BIA",  "TONY",  "SIMBA", "SIMBA"],
+      "20-22h": ["TOZE",  "PANTERA", "TOZE", "LIVRE", "TOZE",  "MARY",  "MARY"],
+      "22-00h": ["LIVRE", "LIVRE", "LIVRE", "LIVRE", "LIVRE", "ANJO",  "ANJO"]
+    };
+
+    const LOCUTORES_SEM_HORARIO = [
+      "BORBOLETA",
+      "CRISTAL SEM HORÁRIOS"
+    ];
 
     /* ============================================================
        RELÓGIO (hora de Portugal)
@@ -844,8 +936,35 @@
     updateClock();
 
     /* ============================================================
-       PROGRAMAÇÃO
+       PROGRAMAÇÃO: RENDER DA GRELHA SEMANAL
        ============================================================ */
+    function getPortugalNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('pt-PT', {
+        timeZone: 'Europe/Lisbon',
+        hour: '2-digit',
+        minute: '2-digit',
+        weekday: 'short',
+        hour12: false
+      }).formatToParts(now);
+
+      let h = 0, m = 0, weekday = '';
+      parts.forEach(p => {
+        if (p.type === 'hour') h = parseInt(p.value, 10);
+        if (p.type === 'minute') m = parseInt(p.value, 10);
+        if (p.type === 'weekday') weekday = p.value;
+      });
+
+      // Mapear weekday para índice (0 = Segunda, 6 = Domingo)
+      const map = {
+        'seg': 0, 'ter': 1, 'qua': 2, 'qui': 3, 'sex': 4, 'sáb': 5, 'dom': 6,
+        'segunda': 0, 'terça': 1, 'quarta': 2, 'quinta': 3, 'sexta': 4, 'sábado': 5, 'domingo': 6
+      };
+      const dayIdx = map[weekday.toLowerCase()] ?? 0;
+
+      return { h, m, totalMinutes: h * 60 + m, dayIdx };
+    }
+
     function toMinutes(hhmm) {
       const [h, m] = hhmm.split(':').map(Number);
       return h * 60 + m;
@@ -853,30 +972,55 @@
 
     function renderSchedule() {
       const list = document.getElementById('schedule-list');
-      const now = new Date();
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      list.innerHTML = '';
+      const { totalMinutes: nowMin, dayIdx } = getPortugalNow();
 
-      SCHEDULE.forEach(show => {
-        const startMin = toMinutes(show.start);
-        let endMin = toMinutes(show.end);
+      // Título + subtítulo
+      let html = `<div class="schedule-title">${RADIO_TITLE}</div>`;
+      html += `<div class="schedule-subtitle">${RADIO_SUBTITLE}</div>`;
+
+      // Tabela
+      html += `<table class="schedule-table"><thead><tr>`;
+      html += `<th>Hora</th>`;
+      DIAS.forEach(d => html += `<th>${d}</th>`);
+      html += `</tr></thead><tbody>`;
+
+      HORARIOS.forEach(([start, end, label]) => {
+        const startMin = toMinutes(start);
+        let endMin = toMinutes(end);
         if (endMin === 0) endMin = 24 * 60;
-        const isLive = (nowMin >= startMin && nowMin < endMin);
 
-        const card = document.createElement('div');
-        card.className = 'show-card' + (isLive ? ' is-live' : '');
-        card.innerHTML = `
-          <div class="show-time">${show.start} — ${show.end}</div>
-          <div class="show-name">${show.name}</div>
-          <div class="show-dj">${show.dj}</div>
-        `;
-        list.appendChild(card);
+        const isCurrentHour = (nowMin >= startMin && nowMin < endMin);
+        const row = GRELHA[label] || [];
+
+        html += `<tr>`;
+        html += `<th>${label}</th>`;
+        for (let d = 0; d < 7; d++) {
+          const locutor = row[d] || 'LIVRE';
+          const isLive = isCurrentHour && d === dayIdx && locutor !== 'LIVRE';
+          const classes = [];
+          if (locutor === 'LIVRE') classes.push('livre');
+          if (isLive) classes.push('is-live');
+          html += `<td class="${classes.join(' ')}">${locutor}</td>`;
+        }
+        html += `</tr>`;
       });
+
+      html += `</tbody></table>`;
+
+      // Locutores sem horário
+      html += `<div class="schedule-locutores">`;
+      html += `<strong>Locutores sem horário</strong>`;
+      html += LOCUTORES_SEM_HORARIO.join(' · ');
+      html += `</div>`;
+
+      list.innerHTML = html;
     }
 
     /* ============================================================
        PLAYER DE ÁUDIO
        ============================================================ */
+    const RADIO_STREAM = "https://s1.inovacast.top:7016/stream"; // ⚠️ substitui pelo teu URL real
+
     const audio = document.getElementById('radio-audio');
     const btnPlay = document.getElementById('btn-play');
     const iconPlay = document.getElementById('icon-play');
