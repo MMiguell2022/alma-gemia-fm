@@ -64,10 +64,6 @@
 
     /* ============================================================
        SISTEMA DE FUNDO — IGUAL AO XATFRAME ORIGINAL
-       ------------------------------------------------------------
-       - Por omissão: fundo sólido (#0a0612)
-       - data-bg-video="off" no <html>: fundo TRANSPARENTE
-         (o chat/vídeo do Xat aparece por trás)
        ============================================================ */
     :root, html, body {
       color-scheme: normal !important;
@@ -135,49 +131,49 @@
 
     /* ===================== CONTAINER MESTRE ===================== */
     .master-frame {
-  position: absolute;
-  z-index: 10;
-  width: 1303px;
-  height: 608px;
-  top: 14px;                    /* ← era top: 50% */
-  left: 50%;
-  transform: translateX(-50%);  /* ← era translate(-50%, -50%) */
-  display: grid;
-  grid-template-rows: 62px 1fr 22px;
-  pointer-events: none;
-}
+      position: absolute;
+      z-index: 10;
+      width: 1303px;
+      height: 608px;
+      top: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-rows: 54px 1fr 22px;
+      pointer-events: none;
+    }
 
     /* ===================== HEADER ===================== */
     .radio-header {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  background: var(--bg-panel);
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-panel);
-  margin-top: 0;                /* ← era 10px */
-  height: 56px;
-  align-self: start;
-}
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-panel);
+      margin-top: 0;
+      height: 48px;
+      align-self: start;
+    }
 
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 36px; height: 36px;
-      border-radius: 12px;
+      width: 32px; height: 32px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #1a1030;
       display: grid; place-items: center;
       box-shadow: 0 6px 18px -6px var(--accent);
     }
-    .brand-logo svg { width: 20px; height: 20px; }
+    .brand-logo svg { width: 18px; height: 18px; }
     .brand-text { display: flex; flex-direction: column; line-height: 1; }
     .brand-name {
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: .3px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
@@ -185,7 +181,7 @@
       color: transparent;
     }
     .brand-freq {
-      font-size: 10px; font-weight: 600;
+      font-size: 9px; font-weight: 600;
       color: var(--txt-muted);
       letter-spacing: 2px;
       margin-top: 2px;
@@ -221,8 +217,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 34px;
-      padding: 0 14px;
+      height: 32px;
+      padding: 0 13px;
       border-radius: var(--radius-sm);
       font-family: inherit;
       font-size: 12px;
@@ -233,7 +229,7 @@
       transition: all .18s ease;
       white-space: nowrap;
     }
-    .btn svg { width: 15px; height: 15px; }
+    .btn svg { width: 14px; height: 14px; }
 
     .btn-primary {
       background: linear-gradient(180deg, #ffc670, #e89518);
@@ -250,13 +246,13 @@
       color: var(--txt-soft);
       border-color: var(--border-soft);
       padding: 0;
-      width: 34px;
+      width: 32px;
     }
     .btn-ghost:hover { color: var(--txt-main); border-color: var(--border-strong); }
 
     /* Botão Planeta (alternar fundo) — igual ao original */
     #btn-bg-video {
-      width: 34px; height: 34px;
+      width: 32px; height: 32px;
       padding: 0;
       background: transparent;
       border: none;
@@ -284,12 +280,12 @@
       align-items: center;
       gap: 8px;
       padding: 0 10px;
-      height: 34px;
+      height: 32px;
       background: var(--bg-panel-2);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
     }
-    .vol-icon { width: 15px; height: 15px; color: var(--txt-muted); }
+    .vol-icon { width: 14px; height: 14px; color: var(--txt-muted); }
 
     #volume {
       -webkit-appearance: none;
@@ -319,13 +315,15 @@
     }
 
     /* ===================== MAIN AREA ===================== */
-     display: grid;
-  grid-template-columns: 240px 1fr 280px;
-  gap: 0;
-  padding: 8px 0;               /* ← era 12px */
-  pointer-events: none;
-  height: 100%;
-}
+    .main-area {
+      display: grid;
+      grid-template-columns: 240px 1fr 280px;
+      gap: 0;
+      padding: 6px 0;
+      pointer-events: none;
+      height: 100%;
+      min-height: 0;
+    }
 
     /* ===================== PAINÉIS LATERAIS ===================== */
     .side-panel {
@@ -339,6 +337,7 @@
       flex-direction: column;
       overflow: hidden;
       height: 100%;
+      min-height: 0;
       transition: opacity .3s ease, transform .3s ease;
     }
 
@@ -382,6 +381,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-height: 0;
     }
     .schedule-list::-webkit-scrollbar { width: 5px; }
     .schedule-list::-webkit-scrollbar-track { background: transparent; }
@@ -487,7 +487,7 @@
     .player-cover { display: grid; place-items: center; }
     .cover-art {
       position: relative;
-      width: 130px; height: 130px;
+      width: 120px; height: 120px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #2a1c4a, #12082a);
       display: grid; place-items: center;
@@ -500,7 +500,7 @@
       border-color: rgba(220, 130, 0, .3);
     }
     .cover-note {
-      font-size: 44px;
+      font-size: 42px;
       color: var(--accent);
       text-shadow: 0 0 20px var(--accent);
       animation: spin 8s linear infinite;
@@ -547,7 +547,7 @@
 
     .mini-wave {
       width: 100%;
-      height: 44px;
+      height: 40px;
       display: block;
       opacity: .85;
     }
@@ -639,9 +639,9 @@
     /* ===================== RESPONSIVO (escala) ===================== */
     @media (max-width: 1320px) {
       .master-frame {
-    transform: translateX(-50%) scale(calc(100vw / 1320)); /* ← corrigido */
-    transform-origin: top center;                            /* ← novo */
-  }
+        transform: translateX(-50%) scale(calc(100vw / 1320));
+        transform-origin: top center;
+      }
     }
   </style>
 </head>
