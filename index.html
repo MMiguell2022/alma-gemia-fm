@@ -539,7 +539,7 @@
     }
 
     /* ===================== STATS ===================== */
-    .stats-grid {
+.stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
@@ -556,6 +556,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  min-height: 56px;   /* ← garante altura igual para os 3 */
 }
 .stat-value {
   display: block;
@@ -573,15 +574,16 @@
   text-transform: uppercase;
   color: var(--txt-muted);
   margin-top: 0;
+  line-height: 1;
 }
 
-    /* ===================== CONTADOR DE OUVINTES ===================== */
-    .listener-count {
+/* ===================== CONTADOR DE OUVINTES ===================== */
+.listener-count {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 0;               /* ← 0 (o .stat-card já tem gap: 4px) */
   font-family: 'JetBrains Mono', monospace;
   line-height: 1;
   text-align: center;
@@ -591,6 +593,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  line-height: 1;
 }
 .listener-top svg {
   width: 14px;
@@ -598,6 +601,7 @@
   fill: currentColor;
   opacity: .8;
   color: var(--accent);
+  display: block;       /* ← evita altura extra */
 }
 .listener-top b {
   font-size: 16px;
@@ -612,6 +616,7 @@
   text-transform: uppercase;
   color: var(--txt-muted);
   line-height: 1;
+  margin-top: 4px;      /* ← espaço entre o topo e o label */
 }
 
     /* ===================== SOCIAIS ===================== */
