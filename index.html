@@ -44,7 +44,7 @@
       --shadow-panel: 0 20px 40px -20px rgba(0,0,0,.7),
                       0 0 0 1px rgba(255,255,255,.04) inset;
 
-      /* ⚙️ POSIÇÃO DO FRAME — top 0 porque a barra do xat.com desaparece */
+      /* ⚙️ POSIÇÃO DO FRAME */
       --frame-top: 0px;
       --frame-left: 50%;
       --frame-offset-x: 20px;
@@ -371,22 +371,24 @@
       letter-spacing: .5px;
     }
 
-    /* ===================== PROGRAMAÇÃO (GRELHA SEMANAL) ===================== */
+    /* ===================== PROGRAMAÇÃO (DIA ATUAL, CARDS) ===================== */
     .schedule-list {
       flex: 1;
-      overflow: auto;
-      padding: 8px;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       min-height: 0;
     }
-    .schedule-list::-webkit-scrollbar { width: 5px; height: 5px; }
+    .schedule-list::-webkit-scrollbar { width: 5px; }
     .schedule-list::-webkit-scrollbar-track { background: transparent; }
     .schedule-list::-webkit-scrollbar-thumb {
       background: rgba(168, 132, 255, .35);
       border-radius: 999px;
     }
 
-    /* Título da rádio */
-    .schedule-title {
+    .schedule-day {
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1px;
@@ -394,78 +396,72 @@
       color: var(--accent);
       text-align: center;
       margin-bottom: 4px;
-      line-height: 1.3;
-    }
-    .schedule-subtitle {
-      font-size: 8px;
-      font-weight: 600;
-      color: var(--txt-muted);
-      text-align: center;
-      margin-bottom: 8px;
-      letter-spacing: .3px;
+      padding: 4px 8px;
+      background: rgba(255, 182, 72, 0.08);
+      border: 1px solid rgba(255, 182, 72, 0.25);
+      border-radius: 8px;
     }
 
-    /* Tabela da grelha */
-    .schedule-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 8px;
-      table-layout: fixed;
-    }
-    .schedule-table th,
-    .schedule-table td {
+    .show-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
       border: 1px solid var(--border-soft);
-      padding: 3px 2px;
-      text-align: center;
-      vertical-align: middle;
-      line-height: 1.1;
-      word-break: break-word;
+      transition: all .2s ease;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .schedule-table thead th {
-      background: rgba(var(--strip, 40, 40, 140), 0.4);
-      color: var(--txt-muted);
-      font-weight: 700;
-      font-size: 7px;
-      text-transform: uppercase;
-      letter-spacing: .3px;
+    .show-card:hover {
+      border-color: var(--border-strong);
+      transform: translateX(2px);
     }
-    .schedule-table tbody th {
-      background: rgba(var(--strip, 40, 40, 140), 0.3);
-      color: var(--accent);
-      font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7px;
-      white-space: nowrap;
+    .show-card.is-live {
+      background: linear-gradient(135deg, rgba(255,182,72,.15), rgba(255,107,157,.1));
+      border-color: rgba(255, 182, 72, .5);
+      box-shadow: 0 0 18px -6px rgba(255, 182, 72, .5);
     }
-    .schedule-table tbody td {
-      color: var(--txt-soft);
-      font-weight: 600;
-      font-size: 7px;
+    .show-card.is-live::before {
+      content: '●';
+      color: #ff6b9d;
+      font-size: 10px;
+      margin-right: 4px;
+      animation: live 1.2s ease-in-out infinite;
+      flex-shrink: 0;
     }
-
-    /* Célula "LIVRE" (mais apagada) */
-    .schedule-table td.livre {
+    .show-card.livre {
+      opacity: .6;
+    }
+    .show-card.livre .show-name {
       color: var(--txt-muted);
       font-weight: 500;
-      opacity: .7;
     }
-
-    /* Célula atual (destacada) */
-    .schedule-table td.is-live {
-      background: linear-gradient(135deg, rgba(255,182,72,.25), rgba(255,107,157,.15));
+    .show-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .5px;
+      flex-shrink: 0;
+      min-width: 78px;
+    }
+    .show-name {
+      font-size: 13px;
+      font-weight: 700;
       color: var(--txt-main);
-      border-color: rgba(255, 182, 72, .7);
-      box-shadow: 0 0 8px -2px rgba(255, 182, 72, .6);
-      font-weight: 800;
-      animation: live 1.4s ease-in-out infinite;
+      line-height: 1.2;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Locutores sem horário */
     .schedule-locutores {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 4px;
+      padding: 8px 10px;
       border-top: 1px dashed var(--border-soft);
-      font-size: 8px;
+      font-size: 9px;
       color: var(--txt-muted);
       text-align: center;
       line-height: 1.4;
@@ -475,7 +471,7 @@
       font-weight: 800;
       display: block;
       margin-bottom: 2px;
-      font-size: 7px;
+      font-size: 8px;
       letter-spacing: .5px;
       text-transform: uppercase;
     }
@@ -801,7 +797,7 @@
 
     <main class="main-area">
 
-      <!-- PAINEL ESQUERDO: PROGRAMAÇÃO -->
+      <!-- PAINEL ESQUERDO: PROGRAMAÇÃO DO DIA -->
       <aside id="left-panel" class="side-panel left-panel">
         <div class="panel-header">
           <h2>
@@ -884,15 +880,14 @@
 
   <script>
     /* ============================================================
-       PROGRAMAÇÃO — GRELHA SEMANAL DA ALMA GEMIA FM
+       PROGRAMAÇÃO — GRELHA SEMANAL (SÓ DIA ATUAL)
        ============================================================ */
     const RADIO_TITLE = "RÁDIO ALMA GEMIA FM";
     const RADIO_SUBTITLE = "♥️ SEMPRE E SÓ GRANDES MÚSICAS ♥️";
 
-    // Dias da semana (índice 0 = Segunda, 6 = Domingo)
     const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "SAB", "Dom"];
+    const DIAS_FULL = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
 
-    // Horários (cada linha = [início, fim, label])
     const HORARIOS = [
       ["08:00", "10:00", "08-10h"],
       ["10:00", "12:00", "10-12h"],
@@ -936,7 +931,7 @@
     updateClock();
 
     /* ============================================================
-       PROGRAMAÇÃO: RENDER DA GRELHA SEMANAL
+       PROGRAMAÇÃO: RENDER SÓ DO DIA ATUAL
        ============================================================ */
     function getPortugalNow() {
       const now = new Date();
@@ -944,7 +939,7 @@
         timeZone: 'Europe/Lisbon',
         hour: '2-digit',
         minute: '2-digit',
-        weekday: 'short',
+        weekday: 'long',
         hour12: false
       }).formatToParts(now);
 
@@ -955,10 +950,9 @@
         if (p.type === 'weekday') weekday = p.value;
       });
 
-      // Mapear weekday para índice (0 = Segunda, 6 = Domingo)
       const map = {
-        'seg': 0, 'ter': 1, 'qua': 2, 'qui': 3, 'sex': 4, 'sáb': 5, 'dom': 6,
-        'segunda': 0, 'terça': 1, 'quarta': 2, 'quinta': 3, 'sexta': 4, 'sábado': 5, 'domingo': 6
+        'segunda-feira': 0, 'terça-feira': 1, 'quarta-feira': 2,
+        'quinta-feira': 3, 'sexta-feira': 4, 'sábado': 5, 'domingo': 6
       };
       const dayIdx = map[weekday.toLowerCase()] ?? 0;
 
@@ -974,38 +968,30 @@
       const list = document.getElementById('schedule-list');
       const { totalMinutes: nowMin, dayIdx } = getPortugalNow();
 
-      // Título + subtítulo
-      let html = `<div class="schedule-title">${RADIO_TITLE}</div>`;
-      html += `<div class="schedule-subtitle">${RADIO_SUBTITLE}</div>`;
+      // Título do dia
+      let html = `<div class="schedule-day">${DIAS_FULL[dayIdx]}</div>`;
 
-      // Tabela
-      html += `<table class="schedule-table"><thead><tr>`;
-      html += `<th>Hora</th>`;
-      DIAS.forEach(d => html += `<th>${d}</th>`);
-      html += `</tr></thead><tbody>`;
-
+      // Cards dos horários do dia atual
       HORARIOS.forEach(([start, end, label]) => {
         const startMin = toMinutes(start);
         let endMin = toMinutes(end);
         if (endMin === 0) endMin = 24 * 60;
 
         const isCurrentHour = (nowMin >= startMin && nowMin < endMin);
-        const row = GRELHA[label] || [];
+        const locutor = (GRELHA[label] && GRELHA[label][dayIdx]) || 'LIVRE';
+        const isLivre = locutor === 'LIVRE';
 
-        html += `<tr>`;
-        html += `<th>${label}</th>`;
-        for (let d = 0; d < 7; d++) {
-          const locutor = row[d] || 'LIVRE';
-          const isLive = isCurrentHour && d === dayIdx && locutor !== 'LIVRE';
-          const classes = [];
-          if (locutor === 'LIVRE') classes.push('livre');
-          if (isLive) classes.push('is-live');
-          html += `<td class="${classes.join(' ')}">${locutor}</td>`;
-        }
-        html += `</tr>`;
+        const classes = ['show-card'];
+        if (isLivre) classes.push('livre');
+        if (isCurrentHour && !isLivre) classes.push('is-live');
+
+        html += `
+          <div class="${classes.join(' ')}">
+            <div class="show-time">${label}</div>
+            <div class="show-name">${locutor}</div>
+          </div>
+        `;
       });
-
-      html += `</tbody></table>`;
 
       // Locutores sem horário
       html += `<div class="schedule-locutores">`;
@@ -1208,20 +1194,16 @@
 
       window.radioTitleCallback = function(data) {
         try {
-          // Música atual
           const title = data.songtitle || 'Alma Gemia FM';
           document.getElementById('track-title').textContent = title;
 
-          // Artista / servidor
           const artist = data.servertitle || 'Alma Gemia FM';
           document.getElementById('track-artist').textContent = artist;
 
-          // Ouvintes
           const listeners = data.currentlisteners || 0;
           const elCount = document.getElementById('listenerCount');
           if (elCount) elCount.textContent = listeners;
 
-          // Bitrate
           const bitrate = data.bitrate ? data.bitrate + 'k' : '128k';
           const elBitrate = document.getElementById('stat-bitrate');
           if (elBitrate) elBitrate.textContent = bitrate;
@@ -1243,7 +1225,7 @@
        INICIALIZAÇÃO
        ============================================================ */
     renderSchedule();
-    setInterval(renderSchedule, 60000);
+    setInterval(renderSchedule, 60000);   // atualiza a cada minuto
   </script>
 </body>
 </html>
